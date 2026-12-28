@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!--
+  APP EXPLAINER STARTER: HyperFrames, 9:16, 17 seconds.
+  Needs assets/gsap.min.js. See references/hyperframes.md.
+
+  1. Set the brand colours and fonts in :root, and add @font-face rules for local font files.
+  2. Replace every .demo block with a real screen: <img src="assets/home.png">. Placeholders are not for publishing.
+  3. Move the times to match the voice. All times are in seconds on one timeline.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+:root { --bg: #FAFAFA; --ink: #171717; --accent: #1D4ED8; --on-accent: #FFFFFF; --grey: #E9E9EB; --text2: #525252;
+        --font: system-ui, sans-serif; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--ink); font-family: var(--font); }
+.scene { position: absolute; inset: 0; background: linear-gradient(#FDFDFD 55%, #E6E6E6 84%, #DADADA); }
+
+/* Titles stay below the top 14%, clear of Instagram's buttons. */
+.title { position: absolute; left: 90px; right: 90px; top: 290px; text-align: center; font-size: 80px; font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
+.title span { display: inline-block; }
+.title b { display: inline-block; font-weight: 800; }
+
+/* The screen is laid out at 390x844 and scaled up, so real screens drop straight in. */
+.phone { position: absolute; left: 250px; top: 530px; width: 580px; height: 1220px; padding: 16px; border-radius: 88px; background: #171717; box-shadow: 0 50px 90px rgba(23,23,23,.24); }
+.screen { position: relative; width: 390px; height: 844px; transform: scale(1.405); transform-origin: 0 0; border-radius: 51px; overflow: hidden; background: var(--bg); font-size: 16px; }
+.screen > img { position: absolute; inset: 0; width: 390px; height: 844px; }
+.tap { position: absolute; width: 60px; height: 60px; margin: -30px; border-radius: 50%; background: rgba(23,23,23,.35); border: 4px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,.3); opacity: 0; z-index: 9; }
+
+/* Placeholder screens */
+.demo { position: absolute; inset: 0; padding: 64px 20px 20px; }
+.demo h3 { font-size: 26px; font-weight: 700; margin-bottom: 18px; }
+.row { height: 132px; margin-bottom: 14px; border-radius: 20px; background: #fff; border: 1px solid var(--grey); }
+.btn { position: absolute; left: 20px; right: 20px; bottom: 34px; height: 58px; border-radius: 18px; background: var(--accent); color: var(--on-accent); font-size: 21px; font-weight: 700; line-height: 58px; text-align: center; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 640px; padding: 30px 20px; border-radius: 30px 30px 0 0; background: #fff; box-shadow: 0 -10px 40px rgba(0,0,0,.14); }
+.field { min-height: 104px; margin-top: 16px; padding: 16px; border-radius: 16px; border: 1.5px solid var(--grey); font-size: 21px; line-height: 1.35; }
+.card { position: absolute; left: 20px; right: 20px; top: 120px; height: 540px; padding: 28px; border-radius: 28px; background: #fff; border: 1px solid var(--grey); box-shadow: 0 12px 34px rgba(0,0,0,.09); }
+.card i { display: block; height: 340px; margin-bottom: 22px; border-radius: 18px; background: var(--grey); }
+.card p { font-size: 24px; font-weight: 700; }
+.stamp { position: absolute; top: 46px; padding: 4px 14px; border: 4px solid; border-radius: 12px; background: #fff; font-size: 30px; font-weight: 800; opacity: 0; }
+.no { right: 34px; color: #B91C1C; transform: rotate(12deg); }
+.yes { left: 34px; color: #15803D; transform: rotate(-12deg); }
+.done { position: absolute; left: 20px; right: 20px; top: 340px; text-align: center; font-size: 28px; font-weight: 700; line-height: 1.25; opacity: 0; }
+.bubble { width: fit-content; max-width: 270px; margin-bottom: 12px; padding: 13px 17px; border-radius: 20px; font-size: 19px; line-height: 1.3; background: #fff; border: 1px solid var(--grey); transform-origin: 0 100%; }
+.me { margin-left: auto; background: var(--ink); color: #fff; border: 0; transform-origin: 100% 100%; }
+
+#s4 { background: var(--bg); text-align: center; }
+#s4 div { position: absolute; left: 0; right: 0; }
+#logo { top: 660px; font-size: 120px; font-weight: 800; letter-spacing: -.04em; }
+#cta { top: 860px; font-size: 68px; font-weight: 700; }
+#url { top: 970px; font-size: 52px; font-weight: 500; color: var(--text2); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="17" data-width="1080" data-height="1920">
+
+  <!-- 1. Tap, a sheet opens, text types itself -->
+  <div id="s1" class="scene clip" data-start="0" data-duration="5" data-track-index="1">
+    <div class="title"><span>Say</span> <span>what</span> <span>you</span> <b>want to do.</b></div>
+    <div class="phone"><div class="screen">
+      <div class="demo"><h3>Home</h3><div class="row"></div><div class="row"></div><div class="row"></div><div class="btn" id="open" data-layout-allow-overlap data-layout-allow-occlusion>Start</div></div>
+      <div class="sheet"><h3>What's the plan?</h3><div class="field" id="field"></div><div class="btn">Next</div></div>
+      <div class="tap" id="tap1" style="left:195px;top:781px"></div>
+    </div></div>
+  </div>
+
+  <!-- 2. Swipe: skip, skip, yes -->
+  <div id="s2" class="scene clip" data-start="5" data-duration="5" data-track-index="1">
+    <div class="title"><span>Find</span> <b>your people.</b></div>
+    <div class="phone"><div class="screen">
+      <div class="demo"><h3>Discover</h3></div>
+      <div class="done" data-layout-allow-overlap data-layout-allow-occlusion>You and Person three<br>are friends now</div>
+      <div class="card" id="c3" data-layout-allow-overlap data-layout-allow-overflow><i></i><p>Person three</p><span class="stamp yes">ADD</span></div>
+      <div class="card" id="c2" data-layout-allow-overlap data-layout-allow-overflow><i></i><p>Person two</p><span class="stamp no">SKIP</span></div>
+      <div class="card" id="c1" data-layout-allow-overlap data-layout-allow-overflow><i></i><p>Person one</p><span class="stamp no">SKIP</span></div>
+      <div class="tap" id="tap2" style="left:195px;top:600px"></div>
+    </div></div>
+  </div>
+
+  <!-- 3. Chat at reading speed -->
+  <div id="s3" class="scene clip" data-start="10" data-duration="4" data-track-index="1">
+    <div class="title"><span>Make</span> <b>the plan.</b></div>
+    <div class="phone"><div class="screen"><div class="demo"><h3>Chat</h3>
+      <div class="bubble me">wait, you're into this too??</div>
+      <div class="bubble">since forever</div>
+      <div class="bubble me">ok we're going on Saturday</div>
+      <div class="bubble">yesss, what time</div>
+    </div></div></div>
+  </div>
+
+  <!-- 4. End card: hold it so the link can be read -->
+  <div id="s4" class="scene clip" data-start="14" data-duration="3" data-track-index="1">
+    <div id="logo">your logo</div><div id="cta">Join now</div><div id="url">yourlink.com</div>
+  </div>
+
+</div>
+<script>
+const DUR = 17;
+const tl = gsap.timeline({ paused: true });
+const once = { immediateRender: false };
+
+const words = (scene, at) => tl.fromTo(scene + " .title > *", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .18, stagger: .14, ease: "power2.out" }, at);
+const rise = (scene, at) => tl.fromTo(scene + " .phone", { y: 1300 }, { y: 0, duration: .4, ease: "power3.out" }, at);
+const push = (scene, at, d) => tl.fromTo(scene + " .phone", { scale: 1 }, { scale: 1.06, duration: d, ease: "none", ...once }, at);
+const press = (dot, at) => tl.fromTo(dot, { opacity: 0, scale: 1.5 }, { opacity: 1, scale: .85, duration: .16, ...once }, at).to(dot, { opacity: 0, scale: 1.2, duration: .14 }, at + .24);
+
+// Scene 1
+words("#s1", .05); rise("#s1", 0); push("#s1", .5, 4.5);
+press("#tap1", 1.1);
+tl.to("#open", { scale: .95, duration: .07, yoyo: true, repeat: 1 }, 1.24);
+tl.fromTo("#s1 .sheet", { y: 700 }, { y: 0, duration: .3, ease: "power3.out" }, 1.36);
+const line = "Beach this Sunday. Who's in?", typed = { n: 0 };
+tl.to(typed, { n: line.length, duration: 1.7, ease: "none", onUpdate: () => { document.getElementById("field").textContent = line.slice(0, Math.round(typed.n)); } }, 1.9);
+
+// Scene 2: the card follows the finger, gets its stamp, and flies off
+words("#s2", 5.05); push("#s2", 5, 5);
+const swipe = (card, at, dir, hold) => {
+  tl.fromTo("#tap2", { opacity: 0, scale: 1.4, x: 0 }, { opacity: 1, scale: 1, x: 0, duration: .14, ...once }, at - .16);
+  tl.fromTo(card, { x: 0, rotation: 0 }, { x: dir * 110, rotation: dir * 6, duration: hold, ease: "sine.inOut", ...once }, at);
+  tl.to("#tap2", { x: dir * 110, duration: hold, ease: "sine.inOut" }, at);
+  tl.to(card + " .stamp", { opacity: 1, duration: .15 }, at + hold * .4);
+  tl.to(card, { x: dir * 520, rotation: dir * 24, duration: .22, ease: "power1.in" }, at + hold + .05);
+  tl.to("#tap2", { opacity: 0, duration: .12 }, at + hold + .05);
+};
+swipe("#c1", 5.9, -1, .45); swipe("#c2", 7.0, -1, .45); swipe("#c3", 8.0, 1, .6);
+tl.fromTo("#s2 .done", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: .16, ease: "power3.out" }, 8.85);
+
+// Scene 3
+words("#s3", 10.05); push("#s3", 10, 4);
+[10.3, 11.1, 11.8, 12.7].forEach((at, i) => tl.fromTo("#s3 .bubble:nth-of-type(" + (i + 1) + ")", { opacity: 0, scale: .7, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: .14, ease: "power3.out" }, at));
+
+// Scene 4
+["#logo", "#cta", "#url"].forEach((el, i) => tl.fromTo(el, { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: .16, ease: "power3.out" }, 14 + i * .35));
+
+tl.set({}, {}, DUR); // keeps the timeline exactly DUR long
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "clauditor",
+  "owner": { "name": "Jeevansuresh" },
+  "plugins": [
+    {
+      "name": "clauditor",
+      "source": "./",
+      "description": "Short-form content skills: taste, reel editing, app explainers, Stories and carousels."
+    }
+  ]
+}
