@@ -2,5 +2,6 @@
   "name": "clauditor",
   "description": "Short-form content skills: taste, reel editing, app explainers, Stories and carousels.",
   "version": "1.0.0",
+  "license": "MIT",
   "author": { "name": "Jeevansuresh" }
 }

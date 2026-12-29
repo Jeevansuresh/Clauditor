@@ -41,3 +41,7 @@ The skills hold the style, not a brand. Copy [brand-template.md](skills/content-
 ## What the scripts need
 
 Python 3.9 or newer and FFmpeg. The app-explainers starter also needs Node.js 22 or newer.
+
+## License
+
+[MIT](LICENSE)
